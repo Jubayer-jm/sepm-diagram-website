@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICT 3108 – UML Diagram Visualizer | MBSTU</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f1c;--card:#151a2e;--ink:#e9ecf8;--mute:#9aa3c0;--line:#262d4a;--acc:#8b7cff;--acc2:#35d0ba;--soft:#1f2347;--fill:#151a2e;--code:#080a14;--h1:#1b1450;--h2:#0b3b4a;color-scheme:dark}
+:root[data-theme="light"]{--bg:#f3f4fb;--card:#fff;--ink:#1a1d3a;--mute:#5b6285;--line:#d9dcee;--acc:#5b45e0;--acc2:#0e9c88;--soft:#e9e7ff;--fill:#fff;--h1:#2a1f7a;--h2:#0e6b7c;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.65}
+button{font:inherit;cursor:pointer;color:inherit}
+header{background:linear-gradient(120deg,var(--h1),var(--h2),var(--h1));background-size:200% 200%;animation:flow 14s ease infinite;color:#fff;padding:34px 20px 22px;border-bottom:1px solid var(--line)}
+@keyframes flow{50%{background-position:100% 50%}}
+.w{max-width:1000px;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.crumb{opacity:.8;font-size:14px;margin:0}
+h1{margin:4px 0 6px;font-size:clamp(26px,4.5vw,40px);line-height:1.2}
+.sub{opacity:.85;margin:0}
+.who{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:10px 16px;font-size:14px;min-width:230px}
+.who a{color:#7ff0dc}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tabs button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:22px;padding:7px 20px;font-weight:600;transition:.2s}
+.tabs button:hover{background:rgba(255,255,255,.22)}
+.tabs button.on{background:#fff;color:#1b1450}
+#tg{margin-left:auto}
+main{padding:26px 20px 10px}
+.sec{display:none}.sec.on{display:block;animation:in .35s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h2{font-size:30px;margin:0}
+.lead{color:var(--mute);margin:4px 0 12px}
+.badges span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:1px 12px;margin:0 8px 8px 0;font-size:14px}
+.st{display:flex;gap:6px;border-bottom:2px solid var(--line);margin:12px 0 16px;flex-wrap:wrap}
+.st button{background:none;border:0;padding:8px 16px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
+.st button.on{color:var(--acc);border-color:var(--acc)}
+.pn{display:none}.pn.on{display:block;animation:in .3s}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+summary{padding:12px 18px;font-weight:600;cursor:pointer}
+details>div{padding:0 18px 14px}
+h3{margin:26px 0 6px;font-size:22px}
+h4{margin:14px 0 4px;color:var(--acc2)}
+.dg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;overflow-x:auto}
+svg{display:block;margin:0 auto;max-width:100%;height:auto;min-width:560px;font-family:Inter,sans-serif}
+svg .b{fill:var(--fill);stroke:var(--ink);stroke-width:1.6}
+svg .l{stroke:var(--ink);stroke-width:1.6;fill:none}
+svg text{fill:var(--ink);font-size:14px}svg .m{font-size:12px;fill:var(--mute)}
+.hot{cursor:pointer;transition:opacity .3s}.hot:hover .b,.hot.on .b{fill:var(--soft);stroke:var(--acc);stroke-width:2.6}
+.hot.on{filter:drop-shadow(0 0 6px var(--acc))}
+.dim{opacity:.18}
+.info{margin-top:10px;background:var(--soft);border-left:5px solid var(--acc);border-radius:8px;padding:10px 16px;min-height:50px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:6px 18px;font-weight:600;margin:10px 8px 0 0;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.s{background:none;border:1px solid var(--acc);color:var(--acc)}.btn.s.on{background:var(--acc);color:#fff}
+pre{background:var(--code);color:#e9ecf8;padding:14px 18px;border-radius:10px;overflow-x:auto;font-size:14px;margin:10px 0 0}
+.seq{opacity:.15;transition:opacity .5s}.seq.show{opacity:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc)}
+.card b{color:var(--acc2)}
+.proj{border:1px solid var(--acc);border-radius:14px;padding:6px 18px 18px;margin-top:16px;background:linear-gradient(180deg,var(--soft),transparent 40%)}
+footer{text-align:center;color:var(--mute);padding:28px 20px;border-top:1px solid var(--line);margin-top:30px;font-size:14px}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="top"><div>
+<p class="crumb">ICT 3108 · Software Engineering &amp; Project Management Lab · MBSTU</p>
+<h1>UML Diagram Visualizer</h1>
+<p class="sub">Dept. of ICT · Mawlana Bhashani Science and Technology University</p></div>
+<div class="who"><b>Course Teacher</b><br><a href="https://rahmanziaur.github.io/">Prof. Dr. Ziaur Rahman</a><br>Dept. of ICT, MBSTU<br><b>Student:</b> Jubayer Ahmed · IT-24027</div></div>
+<div class="tabs"><button class="on" data-s="usecase">Use Case</button><button data-s="class">Class Diagram</button><button data-s="sequence">Sequence</button><button id="tg">🌓 Theme</button></div>
+</div></header>
+
+<main class="w">
+<div class="sec on" id="usecase">
+<h2>Use Case Diagram</h2>
+<p class="lead">Shows what a system does and who uses it, from the user's point of view.</p>
+<div class="badges"><span>Type: Behavioral</span><span>Phase: Requirements</span><span>Elements: Actor, Use Case, Boundary</span></div>
+<div class="st"><button class="on" data-p="t">📖 Tutorial</button><button data-p="l">🔬 Lab</button><button data-p="r">🌍 Real-World Project</button></div>
+<div class="pn on" data-p="t">
+<details open><summary>What is a Use Case Diagram?</summary><div>
+<p>It captures the <b>functional requirements</b>: <i>what</i> the system offers to its users, not <i>how</i> it works inside.</p>
+<ul><li><b>Actor:</b> a person or external system that interacts with the system (Customer).</li><li><b>Use Case:</b> one goal an actor can achieve, drawn as an ellipse (PlaceOrder).</li><li><b>System boundary:</b> the rectangle separating the system from the outside.</li><li><b>Communication line:</b> joins an actor to a use case.</li></ul></div></details>
+<details><summary>Writing a use case description</summary><div>
+<pre>Use case: PayVAT        ID: UC1
+Actors: Company, Government
+Precondition: It is the end of a business quarter.
+Flow: 1. Company starts the use case.
+      2. System determines the VAT owed.
+      3. System sends an electronic payment.
+Postcondition: Government receives the correct VAT.</pre></div></details>
+<details><summary>Relationships: generalization, include, extend</summary><div>
+<ul><li><b>Generalization:</b> a specialized use case refines an abstract one (Open file → Open file by browsing).</li><li><b>&laquo;include&raquo;:</b> a complex or reused part of the normal flow (Open file by browsing includes Browse for file).</li><li><b>&laquo;extend&raquo;:</b> a branching or exceptional flow (Attempt to open file that does not exist extends Open file by typing name).</li></ul></div></details>
+</div>
+<div class="pn" data-p="l"><div class="lab">
+<div class="dg"><svg viewBox="0 0 640 330" role="img" aria-label="Mail order system use case diagram">
+<rect class="l" x="130" y="10" width="360" height="310" rx="4"/><text x="250" y="34" font-weight="700">Mail order system</text>
+<g class="hot" data-a="cust" data-i="<b>Customer (actor):</b> an external user who starts four use cases. Actors never sit inside the system."><circle class="b" cx="50" cy="150" r="14"/><path class="l" d="M50 164v40M25 176h50M50 204l-20 30M50 204l20 30"/><text x="22" y="256">Customer</text></g>
+<g class="hot" data-a="cust" data-i="<b>PlaceOrder:</b> the Customer orders products. The line is a communication relationship."><path class="l" d="M64 170L190 82"/><ellipse class="b" cx="250" cy="75" rx="62" ry="26"/><text x="212" y="80">PlaceOrder</text></g>
+<g class="hot" data-a="cust" data-i="<b>CancelOrder:</b> the Customer cancels an earlier order."><path class="l" d="M64 175L190 140"/><ellipse class="b" cx="250" cy="140" rx="62" ry="26"/><text x="210" y="145">CancelOrder</text></g>
+<g class="hot" data-a="cust" data-i="<b>CheckOrderStatus:</b> the Customer looks up the state of an order."><path class="l" d="M64 180L184 205"/><ellipse class="b" cx="250" cy="205" rx="68" ry="26"/><text x="200" y="210">CheckOrderStatus</text></g>
+<g class="hot" data-a="cust" data-i="<b>SendCatalog:</b> the system sends the product catalog to the Customer."><path class="l" d="M64 185L192 266"/><ellipse class="b" cx="250" cy="270" rx="62" ry="26"/><text x="215" y="275">SendCatalog</text></g>
+<g class="hot" data-a="ship" data-i="<b>ShipProduct:</b> one use case can involve several actors. Both the Shipping Company and the Dispatcher take part."><path class="l" d="M462 140L566 118"/><ellipse class="b" cx="400" cy="140" rx="62" ry="26"/><text x="362" y="145">ShipProduct</text></g>
+<g class="hot" data-a="ship" data-i="<b>Shipping Company (actor):</b> an external organization that delivers the product."><circle class="b" cx="580" cy="110" r="14"/><path class="l" d="M580 124v36M558 134h44M580 160l-18 28M580 160l18 28"/><text x="536" y="208">Shipping Co.</text></g>
+</svg></div>
+<div class="info">Click any actor or use case, or filter by actor below.</div>
+<button class="btn s on" data-f="all">All actors</button><button class="btn s" data-f="cust">Customer only</button><button class="btn s" data-f="ship">Shipping Company only</button>
+</div></div>
+<div class="pn" data-p="r">
+<p>Use case diagrams are drawn in requirement meetings, then reused for test cases and sprint planning. Here is a small project that shows it.</p>
+<div class="proj lab"><h3>Mini project: Library Management System</h3>
+<p>A university library wants students to search, borrow, and return books online, while the librarian manages the catalog. Late returns trigger a fine.</p>
+<div class="dg"><svg viewBox="0 0 640 300" role="img" aria-label="Library management use case diagram">
+<rect class="l" x="130" y="8" width="380" height="284" rx="4"/><text x="250" y="30" font-weight="700">Library Management System</text>
+<g class="hot" data-a="stu" data-i="<b>Student:</b> searches, borrows, and returns books."><circle class="b" cx="50" cy="130" r="13"/><path class="l" d="M50 143v36M26 153h48M50 179l-18 26M50 179l18 26"/><text x="24" y="226">Student</text></g>
+<g class="hot" data-a="lib" data-i="<b>Librarian:</b> maintains the catalog and the member list."><circle class="b" cx="590" cy="110" r="13"/><path class="l" d="M590 123v36M566 133h48M590 159l-18 26M590 159l18 26"/><text x="560" y="206">Librarian</text></g>
+<g class="hot" data-a="stu" data-i="<b>Search Book:</b> find books by title, author, or ISBN."><path class="l" d="M63 140L186 80"/><ellipse class="b" cx="240" cy="75" rx="58" ry="24"/><text x="203" y="80">Search Book</text></g>
+<g class="hot" data-a="stu" data-i="<b>Borrow Book:</b> the system checks availability, then issues the book."><path class="l" d="M63 148L184 130"/><ellipse class="b" cx="240" cy="132" rx="58" ry="24"/><text x="202" y="137">Borrow Book</text></g>
+<g class="hot" data-a="stu" data-i="<b>Return Book:</b> the student returns a borrowed book."><path class="l" d="M63 156L186 190"/><ellipse class="b" cx="240" cy="190" rx="58" ry="24"/><text x="202" y="195">Return Book</text></g>
+<g class="hot" data-a="stu" data-i="<b>Pay Fine («extend»):</b> only happens when the book is returned late. It is a branch that extends Return Book."><path class="l" stroke-dasharray="5 4" d="M385 245L285 205"/><path class="l" d="M294 212l-9-7 12-2"/><text class="m" x="300" y="240">«extend»</text><ellipse class="b" cx="400" cy="255" rx="50" ry="22"/><text x="373" y="260">Pay Fine</text></g>
+<g class="hot" data-a="lib" data-i="<b>Add Book:</b> the librarian adds a new book to the catalog."><path class="l" d="M577 112L463 80"/><ellipse class="b" cx="410" cy="75" rx="54" ry="24"/><text x="383" y="80">Add Book</text></g>
+<g class="hot" data-a="lib" data-i="<b>Manage Members:</b> register, update, or remove library members."><path class="l" d="M577 120L463 132"/><ellipse class="b" cx="400" cy="135" rx="62" ry="24"/><text x="356" y="140">Manage Members</text></g>
+</svg></div>
+<div class="info">Click an element, or filter by actor.</div>
+<button class="btn s on" data-f="all">All</button><button class="btn s" data-f="stu">Student</button><button class="btn s" data-f="lib">Librarian</button></div>
+</div>
+</div>
+
+<div class="sec" id="class">
+<h2>Class Diagram</h2>
+<p class="lead">Shows the static structure of a system: its classes and how they relate.</p>
+<div class="badges"><span>Type: Structural</span><span>Phase: Design</span><span>Elements: Class, Association, Generalization</span></div>
+<div class="st"><button class="on" data-p="t">📖 Tutorial</button><button data-p="l">🔬 Lab</button><button data-p="r">🌍 Real-World Project</button></div>
+<div class="pn on" data-p="t">
+<details open><summary>What is a Class Diagram?</summary><div>
+<p>A class is a box with three compartments: name, attributes, operations. Visibility: <code>+</code> public, <code>-</code> private. Operations follow <code>operationName(param: type): returnType</code>.</p>
+<pre>Rectangle
+- height: int
+- width: int
++ getArea(): int
++ resize(int, int)</pre></div></details>
+<details><summary>Associations and multiplicity</summary><div><p>An association shows how objects of two classes collaborate. Multiplicity sits at each end: <code>1</code>, <code>*</code>, <code>0..1</code>, <code>1..*</code>. One Company has many Employees (1 to *). Associations can have names (worksFor), roles, and arrows for direction.</p></div></details>
+<details><summary>Aggregation, composition, generalization, interface</summary><div>
+<ul><li><b>Aggregation (hollow diamond):</b> weak part-whole; parts can be shared.</li><li><b>Composition (filled diamond):</b> strong part-whole; the whole creates its parts and does not share them.</li><li><b>Generalization (hollow triangle):</b> a superclass is specialized into subclasses (inheritance).</li><li><b>Interface:</b> a contract describing part of the visible behavior of objects.</li></ul></div></details>
+</div>
+<div class="pn" data-p="l"><div class="lab">
+<div class="dg"><svg viewBox="0 0 700 250" role="img" aria-label="Aggregation, composition and generalization">
+<g class="hot" data-k="agg" data-i="<b>Aggregation (hollow diamond):</b> an Address can be shared by many Orders. Order receives it from outside."><rect class="b" x="30" y="30" width="110" height="44"/><text x="62" y="58">Order</text><rect class="b" x="270" y="30" width="110" height="44"/><text x="300" y="58">Address</text><path class="b" d="M140 52l16-10 16 10-16 10z"/><path class="l" d="M172 52H270"/><text class="m" x="176" y="44">*</text><text class="m" x="256" y="44">1</text></g>
+<g class="hot" data-k="com" data-i="<b>Composition (filled diamond):</b> a Room belongs to exactly one Building, which creates it and never shares it."><rect class="b" x="30" y="130" width="110" height="44"/><text x="52" y="158">Building</text><rect class="b" x="270" y="130" width="110" height="44"/><text x="304" y="158">Room</text><path d="M140 152l16-10 16 10-16 10z" fill="var(--ink)"/><path class="l" d="M172 152H270"/><text class="m" x="176" y="144">1</text><text class="m" x="256" y="144">*</text></g>
+<g class="hot" data-k="gen" data-i="<b>Generalization (hollow triangle):</b> AquaticAnimal and LandAnimal inherit from Animal. The label (habitat) is the discriminator."><rect class="b" x="480" y="30" width="110" height="44"/><text x="513" y="58">Animal</text><path class="b" d="M535 78l-11 22h22z"/><path class="l" d="M535 100v16M470 116H610M470 116v14M610 116v14"/><rect class="b" x="420" y="130" width="100" height="44"/><text x="428" y="158" style="font-size:12px">AquaticAnimal</text><rect class="b" x="560" y="130" width="100" height="44"/><text x="580" y="158" style="font-size:12px">LandAnimal</text><text class="m" x="545" y="96">habitat</text></g>
+<text class="m" x="30" y="215">Click a relationship to see its meaning and Java code.</text></svg></div>
+<div class="info">Click a relationship above.</div><pre class="code">// Java code appears here</pre></div></div>
+<div class="pn" data-p="r">
+<p>Class diagrams turn into database tables and code skeletons. Here is a small project that shows it.</p>
+<div class="proj lab"><h3>Mini project: Student Management System</h3>
+<p>A department keeps records of students and teachers. Students enroll in courses and each teacher teaches several courses.</p>
+<div class="dg"><svg viewBox="0 0 700 330" role="img" aria-label="Student management class diagram">
+<g class="hot" data-k="Person" data-i="<b>Person:</b> superclass that holds what students and teachers share (name, email). Click to see the Java."><rect class="b" x="290" y="10" width="120" height="56"/><path class="l" d="M290 32H410"/><text x="327" y="26">Person</text><text class="m" x="298" y="48">- name: String</text><text class="m" x="298" y="62">- email: String</text></g>
+<path class="b" d="M350 70l-10 20h20z"/><path class="l" d="M350 90v10M210 100H490M210 100v20M490 100v20"/>
+<g class="hot" data-k="Student" data-i="<b>Student:</b> inherits from Person. It owns its Enrollments (composition: if the student is deleted, the enrollments go too)."><rect class="b" x="150" y="120" width="120" height="56"/><path class="l" d="M150 142H270"/><text x="188" y="136">Student</text><text class="m" x="158" y="158">- rollNo: String</text><text class="m" x="158" y="172">+ enroll(c: Course)</text></g>
+<g class="hot" data-k="Teacher" data-i="<b>Teacher:</b> inherits from Person and teaches one or more courses."><rect class="b" x="430" y="120" width="120" height="56"/><path class="l" d="M430 142H550"/><text x="468" y="136">Teacher</text><text class="m" x="438" y="158">- empId: String</text><text class="m" x="438" y="172">+ assign(c: Course)</text></g>
+<path d="M210 176l-9 14 9 14 9-14z" fill="var(--ink)"/><path class="l" d="M210 204V250"/><text class="m" x="216" y="222">1</text><text class="m" x="216" y="244">*</text>
+<g class="hot" data-k="Enrollment" data-i="<b>Enrollment:</b> links a Student with a Course and stores the grade. Many enrollments per student (1 to *)."><rect class="b" x="150" y="250" width="120" height="56"/><path class="l" d="M150 272H270"/><text x="178" y="266">Enrollment</text><text class="m" x="158" y="288">- grade: char</text><text class="m" x="158" y="302">+ setGrade(g)</text></g>
+<g class="hot" data-k="Course" data-i="<b>Course:</b> taught by one Teacher and taken by many students through Enrollment."><rect class="b" x="430" y="250" width="120" height="56"/><path class="l" d="M430 272H550"/><text x="467" y="266">Course</text><text class="m" x="438" y="288">- code: String</text><text class="m" x="438" y="302">+ getTitle()</text></g>
+<path class="l" d="M270 278H430"/><text class="m" x="276" y="270">*</text><text class="m" x="418" y="270">1</text>
+<path class="l" d="M490 176V250"/><text class="m" x="496" y="196">1</text><text class="m" x="496" y="244">*</text><text class="m" x="530" y="218">teaches</text>
+</svg></div>
+<div class="info">Click a class to see its role and Java skeleton.</div><pre class="code">// Java skeleton appears here</pre></div>
+</div>
+</div>
+
+<div class="sec" id="sequence">
+<h2>Sequence Diagram</h2>
+<p class="lead">Shows how objects exchange messages over time to carry out one use case.</p>
+<div class="badges"><span>Type: Behavioral (interaction)</span><span>Phase: Design</span><span>Elements: Lifeline, Message, Activation</span></div>
+<div class="st"><button class="on" data-p="t">📖 Tutorial</button><button data-p="l">🔬 Lab</button><button data-p="r">🌍 Real-World Project</button></div>
+<div class="pn on" data-p="t">
+<details open><summary>What is a Sequence Diagram?</summary><div>
+<p>A class diagram shows structure but not collaboration. A sequence diagram fills the gap: time runs top to bottom and each arrow is a message (method call).</p>
+<ul><li><b>Lifeline:</b> the dashed vertical line under an object box.</li><li><b>Solid arrow:</b> a call. <b>Dashed arrow:</b> a return or a create message.</li></ul></div></details>
+<details><summary>opt, alt, and loop fragments</summary><div><ul><li><b>opt [condition]:</b> runs only if the condition holds (e.g., [hasPrerequisite]).</li><li><b>alt:</b> alternatives, like if / else.</li><li><b>loop:</b> repeats, e.g., a Bill asks each Purchase for its subtotal.</li></ul></div></details>
+<details><summary>Check against the class diagram</summary><div><p>Every message must match an operation of the receiving class, and the two objects must be linked by an association.</p></div></details>
+</div>
+<div class="pn" data-p="l"><div class="lab" data-seq="reg"><div class="dg sv"></div>
+<button class="btn play">▶ Play</button><button class="btn s nxt">Next step</button><button class="btn s rst">Reset</button>
+<div class="info">Press Play to watch the messages appear one by one, or Next step to go manually.</div></div></div>
+<div class="pn" data-p="r">
+<p>Sequence diagrams are used to design APIs, debug flows, and explain how services talk to each other. Here is a small project that shows it.</p>
+<div class="proj lab" data-seq="atm"><h3>Mini project: ATM Cash Withdrawal</h3>
+<p>A customer withdraws cash from an ATM. The ATM must verify the PIN with the bank and debit the account before dispensing money.</p>
+<div class="dg sv"></div>
+<button class="btn play">▶ Play</button><button class="btn s nxt">Next step</button><button class="btn s rst">Reset</button>
+<div class="info">Press Play to watch the withdrawal flow.</div></div>
+</div>
+</div>
+</main>
+<footer>Built by <b>Jubayer Ahmed</b> (IT-24027) · ICT 3108 · Dept. of ICT, MBSTU · Built for educational purposes<br>Source: Lethbridge &amp; Laganière, Object-Oriented Software Engineering, 2005</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+function show(id){if(!$('#'+id))id='usecase';$$('.sec').forEach(s=>s.classList.toggle('on',s.id===id));$$('.tabs button[data-s]').forEach(b=>b.classList.toggle('on',b.dataset.s===id));try{history.replaceState(null,'','#'+id)}catch(e){}}
+$$('.tabs button[data-s]').forEach(b=>b.onclick=()=>{show(b.dataset.s);scrollTo(0,0)});
+$$('.st').forEach(st=>$$('button',st).forEach(b=>b.onclick=()=>{const sec=st.closest('.sec');$$('button',st).forEach(x=>x.classList.toggle('on',x===b));$$('.pn',sec).forEach(p=>p.classList.toggle('on',p.dataset.p===b.dataset.p))}));
+const J=(n,ex,body)=>`class ${n}${ex?' extends '+ex:''} {\n${body}\n}`;
+const code={agg:"class Order {\n  private Address addr;\n  Order(Address a){ addr = a; }  // received from outside\n}\nAddress a = new Address();\nOrder o1 = new Order(a);\nOrder o2 = new Order(a);       // same Address shared",
+com:"class Building {\n  private Room room;\n  Building(){ room = new Room(); } // created inside\n}\n// no getter hands out the Room\nBuilding b1 = new Building();\nBuilding b2 = new Building();    // separate Rooms",
+gen:"class Animal { }\nclass AquaticAnimal extends Animal { }\nclass LandAnimal extends Animal { }",
+Person:J('Person','','  private String name;\n  private String email;'),
+Student:J('Student','Person','  private String rollNo;\n  // composition: Student creates its own Enrollments\n  private List<Enrollment> enrollments = new ArrayList<>();\n  public void enroll(Course c){ enrollments.add(new Enrollment(c)); }'),
+Teacher:J('Teacher','Person','  private String empId;\n  private List<Course> courses = new ArrayList<>();\n  public void assign(Course c){ courses.add(c); }'),
+Enrollment:J('Enrollment','','  private Course course;   // many enrollments -> one Course\n  private char grade;\n  public void setGrade(char g){ grade = g; }'),
+Course:J('Course','','  private String code;\n  private Teacher teacher;   // one Teacher per Course\n  public String getTitle(){ return code; }')};
+document.addEventListener('click',e=>{
+ const g=e.target.closest('.hot');
+ if(g){const lab=g.closest('.lab');$$('.hot',lab).forEach(x=>x.classList.toggle('on',x===g));$('.info',lab).innerHTML=g.dataset.i;if(g.dataset.k&&$('.code',lab))$('.code',lab).textContent=code[g.dataset.k]}
+ const f=e.target.closest('[data-f]');
+ if(f){const lab=f.closest('.lab');$$('[data-f]',lab).forEach(x=>x.classList.toggle('on',x===f));$$('.hot[data-a]',lab).forEach(x=>x.classList.toggle('dim',f.dataset.f!=='all'&&x.dataset.a!==f.dataset.f))}
+ const lab=e.target.closest('.lab[data-seq]');
+ if(lab){const t=e.target;if(t.classList.contains('play')){rst(lab);lab._t=lab._s.map((_,i)=>setTimeout(()=>nxt(lab),i*1700))}else if(t.classList.contains('nxt'))nxt(lab);else if(t.classList.contains('rst'))rst(lab)}
+});
+function nxt(l){if(l._n<l._s.length){l._s[l._n].classList.add('show');$('.info',l).innerHTML=l._s[l._n].dataset.i;l._n++}}
+function rst(l){(l._t||[]).forEach(clearTimeout);l._n=0;l._s.forEach(s=>s.classList.remove('show'));$('.info',l).textContent='Press Play, or use Next step.'}
+const SEQ={
+reg:{o:[[':GUI',75],[':CourseSection',255],[':Registration',420],[':Student',590]],m:[[0,1,'requestToRegister()',0,'<b>Step 1 – requestToRegister():</b> the GUI asks the CourseSection to register the student.'],[1,2,'create',1,'<b>Step 2 – create:</b> the CourseSection creates a new Registration object (dashed arrow = creation).'],[2,3,'addToSchedule()',0,'<b>Step 3 – addToSchedule():</b> the Registration adds the course to the Student\'s schedule.'],[2,1,'addToRegistrationList()',0,'<b>Step 4 – addToRegistrationList():</b> the Registration reports back so the CourseSection can list it.'],[1,0,'done',1,'<b>Step 5 – return:</b> the call finishes and control goes back to the GUI.']]},
+atm:{o:[[':Customer',75],[':ATM',240],[':Bank',410],[':Account',590]],m:[[0,1,'enterPIN(1234)',0,'<b>Step 1:</b> the customer inserts the card and types the PIN.'],[1,2,'verifyPIN()',0,'<b>Step 2:</b> the ATM asks the Bank to verify the PIN.'],[2,3,'debit(amount)',0,'<b>Step 3:</b> the Bank asks the Account to subtract the amount.'],[3,2,'balanceOK',1,'<b>Step 4:</b> the Account confirms there was enough balance.'],[2,1,'approved',1,'<b>Step 5:</b> the Bank approves the transaction.'],[1,0,'dispenseCash()',0,'<b>Step 6:</b> the ATM gives cash to the customer.']]}};
+$$('.lab[data-seq]').forEach(l=>{const d=SEQ[l.dataset.seq],H=100+d.m.length*52;
+ let s=`<svg viewBox="0 0 700 ${H}">`;
+ d.o.forEach(([n,x])=>{s+=`<rect class="b" x="${x-60}" y="10" width="120" height="34"/><text x="${x}" y="32" text-anchor="middle">${n}</text><path class="l" stroke-dasharray="5 5" d="M${x} 44V${H-10}"/>`});
+ d.m.forEach(([f,t,lb,dash,i],k)=>{const y=85+k*52,a=d.o[f][1],b=d.o[t][1],dir=b>a?1:-1;
+  s+=`<g class="seq" data-i="${i.replace(/"/g,'&quot;')}"><path class="l" ${dash?'stroke-dasharray="5 4"':''} d="M${a} ${y}H${b}"/><path class="l" d="M${b-dir*10} ${y-6}L${b} ${y}L${b-dir*10} ${y+6}"/><text x="${(a+b)/2}" y="${y-8}" text-anchor="middle">${lb}</text></g>`});
+ $('.sv',l).innerHTML=s+'</svg>';l._s=$$('.seq',l);l._n=0});
+$('#tg').onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='light'?'dark':'light'};
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
